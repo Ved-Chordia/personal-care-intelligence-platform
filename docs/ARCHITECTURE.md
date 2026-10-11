@@ -1,6 +1,6 @@
 # ARCHITECTURE --- Personal Care Intelligence Platform
 
-**Document Version:** 1.0\
+**Document Version:** 1.1\
 **Project:** Personal Care Intelligence Platform\
 **Architecture Type:** Layered + Modular AI/ML Web Architecture\
 **Primary Deployment Target:** College MVP Web Application\
@@ -25,7 +25,11 @@ The architecture separates:
 
 The architecture is intentionally designed so that the college MVP can
 remain manageable while additional personal-care domains and AI-agent
-capabilities can be added later.
+capabilities can be added later. This document describes the target
+architecture; it does not imply that every module or model is already
+implemented. The current repository foundation is a small Flask app with a
+health endpoint and endpoint tests. Build modules incrementally behind
+feature gates, and treat the PRD as the source of truth for product scope.
 
 ## High-Level Architecture
 
@@ -48,7 +52,7 @@ capabilities can be added later.
 ┌───────────────────────────────────────────────────────────────────────┐
 │                    PERSONAL CARE INTELLIGENCE LAYER                   │
 │                                                                       │
-│ Profile Context │ Assessment │ CNN │ Random Forest │ Similarity      │
+│ Profile Context │ Assessment │ Optional CNN │ Random Forest │ Similarity │
 │ Rules │ Ingredient Engine │ Budget Engine │ Environment Engine       │
 └────────────────────────────────┬──────────────────────────────────────┘
                                  │
@@ -294,7 +298,7 @@ GET  /api/assessment
 ## Image Analysis
 
 ``` text
-POST /api/analyze-image
+POST /api/analyze-image   (only when a validated model is enabled)
 GET  /api/analysis/<id>
 ```
 
@@ -390,214 +394,7 @@ This makes the application easier to test and maintain.
 
 ------------------------------------------------------------------------
 
-# 7. Project Folder Structure
-
-personal-care-ai/
-│
-├── app.py
-├── config.py
-├── requirements.txt
-├── .env
-├── .gitignore
-├── README.md
-│
-├── routes/
-│   ├── __init__.py
-│   ├── auth_routes.py
-│   ├── profile_routes.py
-│   ├── assessment_routes.py
-│   ├── image_routes.py
-│   ├── recommendation_routes.py
-│   ├── product_routes.py
-│   ├── routine_routes.py
-│   ├── roadmap_routes.py
-│   ├── progress_routes.py
-│   ├── deal_routes.py
-│   └── chat_routes.py
-│
-├── services/
-│   ├── __init__.py
-│   ├── profile_service.py
-│   ├── assessment_service.py
-│   ├── recommendation_service.py
-│   ├── product_service.py
-│   ├── ingredient_service.py
-│   ├── environment_service.py
-│   ├── routine_service.py
-│   ├── roadmap_service.py
-│   ├── progress_service.py
-│   ├── deal_service.py
-│   ├── notification_service.py
-│   └── chat_service.py
-│
-├── models/
-│   ├── __init__.py
-│   ├── user.py
-│   ├── product.py
-│   ├── ingredient.py
-│   ├── assessment.py
-│   ├── recommendation.py
-│   ├── routine.py
-│   ├── roadmap.py
-│   ├── progress.py
-│   └── deal.py
-│
-├── ml/
-│   │
-│   ├── cnn/
-│   │   ├── train.py
-│   │   ├── model.py
-│   │   ├── preprocessing.py
-│   │   ├── inference.py
-│   │   └── evaluate.py
-│   │
-│   ├── random_forest/
-│   │   ├── train.py
-│   │   ├── preprocessing.py
-│   │   ├── inference.py
-│   │   └── evaluate.py
-│   │
-│   └── recommendation/
-│       ├── similarity.py
-│       ├── ranking.py
-│       ├── scoring.py
-│       └── feature_engineering.py
-│
-├── trained_models/
-│   ├── cnn/
-│   │   └── skin_model/
-│   │
-│   ├── random_forest/
-│   │   └── recommendation_model/
-│   │
-│   └── encoders/
-│       └── feature_encoders/
-│
-├── knowledge/
-│   ├── personal_care_rules.json
-│   ├── ingredients.json
-│   ├── home_care_guidance.json
-│   ├── safety_rules.json
-│   └── routine_rules.json
-│
-├── data/
-│   │
-│   ├── raw/
-│   │   ├── skin/
-│   │   ├── hair/
-│   │   ├── scalp/
-│   │   └── products/
-│   │
-│   ├── processed/
-│   │   ├── skin/
-│   │   ├── hair/
-│   │   ├── scalp/
-│   │   └── products/
-│   │
-│   ├── products/
-│   │   ├── products.csv
-│   │   └── product_attributes.csv
-│   │
-│   ├── water_quality/
-│   │   └── water_quality.csv
-│   │
-│   └── environmental/
-│       └── environmental_data.csv
-│
-├── jobs/
-│   ├── __init__.py
-│   ├── scheduler.py
-│   ├── deal_jobs.py
-│   └── reminder_jobs.py
-│
-├── database/
-│   ├── schema.sql
-│   ├── seed.sql
-│   └── migrations/
-│
-├── templates/
-│   ├── base.html
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   ├── dashboard.html
-│   ├── assessment.html
-│   ├── upload.html
-│   ├── recommendations.html
-│   ├── routine.html
-│   ├── roadmap.html
-│   ├── progress.html
-│   ├── product_checker.html
-│   ├── deals.html
-│   ├── profile.html
-│   └── chat.html
-│
-├── static/
-│   ├── css/
-│   │   ├── style.css
-│   │   ├── dashboard.css
-│   │   └── chatbot.css
-│   │
-│   ├── js/
-│   │   ├── main.js
-│   │   ├── assessment.js
-│   │   ├── dashboard.js
-│   │   ├── roadmap.js
-│   │   ├── progress.js
-│   │   └── chatbot.js
-│   │
-│   └── images/
-│       ├── logo/
-│       └── ui/
-│
-├── uploads/
-│   └── .gitkeep
-│
-├── tests/
-│   ├── __init__.py
-│   ├── test_auth.py
-│   ├── test_assessment.py
-│   ├── test_recommendations.py
-│   ├── test_products.py
-│   ├── test_routines.py
-│   ├── test_roadmap.py
-│   ├── test_progress.py
-│   └── test_api.py
-│
-└── docs/
-    ├── PRD.md
-    ├── ARCHITECTURE.md
-    ├── DATABASE.md
-    ├── API.md
-    └── ML.md
-    routes/
-    "What URL/request came in?"
-
-services/
-    "What should the application do?"
-
-models/
-    "What does our database look like?"
-
-ml/
-    "How does the AI/ML work?"
-
-knowledge/
-    "What curated information/rules do we trust?"
-
-data/
-    "What datasets do we train/use?"
-
-jobs/
-    "What happens automatically in the background?"
-
-templates/ + static/
-    "What does the user see?"
-
-tests/
-    "Does everything work?"
-
-# 8. AI and Machine Learning Layer
+# 7. AI and Machine Learning Layer
 
 The AI layer contains multiple independent components.
 
@@ -612,7 +409,7 @@ The AI layer contains multiple independent components.
 
 ------------------------------------------------------------------------
 
-# 9. CNN Image Analysis Architecture
+# 8. CNN Image Analysis Architecture
 
 The CNN is responsible for supported image-classification tasks.
 
@@ -665,7 +462,7 @@ Complete the questionnaire or seek appropriate professional guidance.
 
 ------------------------------------------------------------------------
 
-# 10. Random Forest Architecture
+# 9. Random Forest Architecture
 
 Random Forest can process structured user attributes.
 
@@ -698,7 +495,7 @@ training.
 
 ------------------------------------------------------------------------
 
-# 11. Cosine Similarity Architecture
+# 10. Cosine Similarity Architecture
 
 Cosine similarity is used for matching user attributes with product
 attributes.
@@ -740,7 +537,7 @@ making unsupported medical claims.
 
 ------------------------------------------------------------------------
 
-# 12. Recommendation Engine Architecture
+# 11. Recommendation Engine Architecture
 
 The recommendation engine combines multiple signals.
 
@@ -776,7 +573,7 @@ The recommendation engine combines multiple signals.
 
 ------------------------------------------------------------------------
 
-# 13. Recommendation Pipeline
+# 12. Recommendation Pipeline
 
 ``` text
 1. Load user profile
@@ -795,7 +592,7 @@ The recommendation engine combines multiple signals.
 
 ------------------------------------------------------------------------
 
-# 14. Recommendation Scoring
+# 13. Recommendation Scoring
 
 A future implementation can combine several normalized signals.
 
@@ -818,7 +615,7 @@ that the weights can be changed without modifying the UI.
 
 ------------------------------------------------------------------------
 
-# 15. Budget Engine
+# 14. Budget Engine
 
 The budget engine acts as a constraint layer.
 
@@ -857,7 +654,7 @@ rather than blindly generating arbitrary remedies.
 
 ------------------------------------------------------------------------
 
-# 16. Environmental Intelligence Layer
+# 15. Environmental Intelligence Layer
 
 Environmental context is separated from the core recommendation
 algorithm.
@@ -900,7 +697,7 @@ environmental records.
 
 ------------------------------------------------------------------------
 
-# 17. Ingredient Intelligence Architecture
+# 16. Ingredient Intelligence Architecture
 
 ``` text
 Product
@@ -928,7 +725,7 @@ engine so it can later be reused by:
 
 ------------------------------------------------------------------------
 
-# 18. Product Compatibility Architecture
+# 17. Product Compatibility Architecture
 
 ``` text
              PRODUCT CHECKER
@@ -954,7 +751,7 @@ engine so it can later be reused by:
 
 ------------------------------------------------------------------------
 
-# 19. Routine Builder Architecture
+# 18. Routine Builder Architecture
 
 The routine engine transforms recommendations into an ordered care plan.
 
@@ -991,7 +788,7 @@ and supported product categories.
 
 ------------------------------------------------------------------------
 
-# 20. Roadmap Architecture
+# 19. Roadmap Architecture
 
 The roadmap is a persistent journey state for the user.
 
@@ -1022,7 +819,7 @@ completion
 
 ------------------------------------------------------------------------
 
-# 21. Progress Architecture
+# 20. Progress Architecture
 
 Progress is stored independently from recommendations.
 
@@ -1044,7 +841,7 @@ The progress engine can later compare multiple check-ins over time.
 
 ------------------------------------------------------------------------
 
-# 22. Progress Feedback Loop
+# 21. Progress Feedback Loop
 
 ``` text
 Recommendation
@@ -1069,7 +866,7 @@ components.
 
 ------------------------------------------------------------------------
 
-# 23. Deal Intelligence Architecture
+# 22. Deal Intelligence Architecture
 
 The deal engine should be independent of recommendations.
 
@@ -1100,7 +897,7 @@ scraping.
 
 ------------------------------------------------------------------------
 
-# 24. Notification Architecture
+# 23. Notification Architecture
 
 ``` text
                 SCHEDULER
@@ -1129,7 +926,7 @@ priority
 
 ------------------------------------------------------------------------
 
-# 25. APScheduler Architecture
+# 24. APScheduler Architecture
 
 APScheduler handles recurring background tasks in the college MVP.
 
@@ -1158,7 +955,7 @@ Notification
 
 ------------------------------------------------------------------------
 
-# 26. Chatbot Architecture
+# 25. Chatbot Architecture
 
 The chatbot is a user interface to platform capabilities.
 
@@ -1187,7 +984,7 @@ The chatbot should not bypass the underlying application services.
 
 ------------------------------------------------------------------------
 
-# 27. Long-Term AI Agent Architecture
+# 26. Long-Term AI Agent Architecture
 
 The future agent can act as an orchestrator.
 
@@ -1217,7 +1014,7 @@ sources.
 
 ------------------------------------------------------------------------
 
-# 28. AI Agent Request Flow
+# 27. AI Agent Request Flow
 
 Example:
 
@@ -1254,7 +1051,7 @@ instead of relying on one model.
 
 ------------------------------------------------------------------------
 
-# 29. Personal Care Intelligence Graph
+# 28. Personal Care Intelligence Graph
 
 The long-term system can be modeled as connected entities.
 
@@ -1296,7 +1093,7 @@ graph database in the MVP.
 
 ------------------------------------------------------------------------
 
-# 30. Database Architecture
+# 29. Database Architecture
 
 MySQL is the primary persistent data store.
 
@@ -1323,7 +1120,7 @@ MySQL is the primary persistent data store.
 
 ------------------------------------------------------------------------
 
-# 31. Database Relationships
+# 30. Database Relationships
 
 ``` text
 USER
@@ -1353,7 +1150,32 @@ LOCATION/STATE ──── WATER_QUALITY
 
 ------------------------------------------------------------------------
 
-# 32. Recommended Backend Project Structure
+## 30.1 Required Logical Data Domains
+
+The diagram above is conceptual. The implementation schema must include the
+following logical domains where they are in the approved MVP scope; tables
+may be split or normalized further during schema review. Every user-owned
+record must have an explicit ownership path and authorization check.
+
+| Domain | Core entities | Key design notes |
+|---|---|---|
+| Identity and preferences | `users`, `user_profiles`, `notification_preferences` | Unique normalized email; password hash only; preferences separated from credentials. |
+| Assessment and visual analysis | `assessments`, `assessment_concerns`, `image_analyses` | Store structured answers and analysis metadata separately from raw image bytes. |
+| Product and ingredient catalogue | `products`, `product_attributes`, `ingredients`, `product_ingredients` | Preserve source, currency, price verification time, availability, and ingredient-data completeness. |
+| Environmental context | `water_quality` | Record geographic level, value/unit, source, observation/effective date, update time, and measured/reported/estimated status. |
+| Recommendations | `recommendations`, `recommendation_items` | Store the assessment/profile context, explanation, rule/model version, and selected products. |
+| User plans | `routines`, `routine_steps`, `roadmaps`, `roadmap_tasks`, `progress_checkins` | User-owned and timestamped; preserve historical check-ins rather than overwriting progress. |
+| Deals and notifications | `deals`, `product_watchlists`, `notifications` | Deal source and verification time; user preferences and delivery status. |
+| Governance and feedback | `feedback`, `model_versions`, `knowledge_entries` | Track feedback, model metadata, and versioned curated guidance. |
+
+This list is a logical architecture inventory, not executable DDL. Before
+creating tables, finalize exact column types, primary/foreign keys, unique and
+check constraints, delete behavior, indexes, timestamps, and migration order.
+Use migrations as the reproducible schema source of truth.
+
+---
+
+# 31. Recommended Backend Project Structure
 
 ``` text
 personal-care-ai/
@@ -1451,7 +1273,7 @@ personal-care-ai/
 
 ------------------------------------------------------------------------
 
-# 33. Data Flow --- New User
+# 32. Data Flow --- New User
 
 ``` text
 User
@@ -1483,7 +1305,7 @@ Dashboard
 
 ------------------------------------------------------------------------
 
-# 34. Data Flow --- Recommendation
+# 33. Data Flow --- Recommendation
 
 ``` text
 User
@@ -1517,7 +1339,7 @@ Return to User
 
 ------------------------------------------------------------------------
 
-# 35. Data Flow --- Image Analysis
+# 34. Data Flow --- Image Analysis
 
 ``` text
 Browser
@@ -1545,7 +1367,7 @@ User
 
 ------------------------------------------------------------------------
 
-# 36. Data Flow --- Roadmap and Progress
+# 35. Data Flow --- Roadmap and Progress
 
 ``` text
 Recommendation
@@ -1569,7 +1391,7 @@ Updated User Context
 
 ------------------------------------------------------------------------
 
-# 37. Data Flow --- Deal Alert
+# 36. Data Flow --- Deal Alert
 
 ``` text
 Tracked Product
@@ -1591,7 +1413,7 @@ User
 
 ------------------------------------------------------------------------
 
-# 38. Security Architecture
+# 37. Security Architecture
 
 ## Authentication
 
@@ -1630,7 +1452,7 @@ Use:
 
 ------------------------------------------------------------------------
 
-# 39. Privacy Architecture
+# 38. Privacy Architecture
 
 Facial images are sensitive user data.
 
@@ -1660,7 +1482,7 @@ information.
 
 ------------------------------------------------------------------------
 
-# 40. Model Storage Architecture
+# 39. Model Storage Architecture
 
 Models should be stored separately from application code.
 
@@ -1682,7 +1504,7 @@ model manager.
 
 ------------------------------------------------------------------------
 
-# 41. Model Versioning
+# 40. Model Versioning
 
 Each deployed model should have metadata:
 
@@ -1707,7 +1529,7 @@ This becomes especially important when the project expands.
 
 ------------------------------------------------------------------------
 
-# 42. Knowledge Base Architecture
+# 41. Knowledge Base Architecture
 
 Not every part of the platform should be generated by ML.
 
@@ -1737,7 +1559,7 @@ Validated Recommendation
 
 ------------------------------------------------------------------------
 
-# 43. Error Handling
+# 42. Error Handling
 
 The system should gracefully handle:
 
@@ -1776,7 +1598,7 @@ details to users.
 
 ------------------------------------------------------------------------
 
-# 44. Logging and Monitoring
+# 43. Logging and Monitoring
 
 The system should log:
 
@@ -1794,7 +1616,7 @@ images or passwords.
 
 ------------------------------------------------------------------------
 
-# 45. Testing Architecture
+# 44. Testing Architecture
 
 ## Unit Tests
 
@@ -1849,7 +1671,7 @@ Progress
 
 ------------------------------------------------------------------------
 
-# 46. Deployment Architecture --- College MVP
+# 45. Deployment Architecture --- College MVP
 
 A simple deployment can be:
 
@@ -1872,7 +1694,7 @@ The exact hosting provider can be selected later.
 
 ------------------------------------------------------------------------
 
-# 47. Long-Term Deployment Architecture
+# 46. Long-Term Deployment Architecture
 
 The architecture can evolve toward independently deployable services.
 
@@ -1898,7 +1720,7 @@ This is a future architecture, not required for the college MVP.
 
 ------------------------------------------------------------------------
 
-# 48. Scalability Strategy
+# 47. Scalability Strategy
 
 The system should scale in stages.
 
@@ -1949,7 +1771,7 @@ must remain inside one Flask file.
 
 ------------------------------------------------------------------------
 
-# 49. Architecture by Product Stage
+# 48. Architecture by Product Stage
 
   Component                    MVP        Advanced       Long-Term
   ---------------------------- ---------- -------------- -----------
@@ -1974,55 +1796,49 @@ must remain inside one Flask file.
 
 ------------------------------------------------------------------------
 
-# 50. Recommended Implementation Order
+# 49. Recommended Implementation Order
 
 The architecture should be implemented in this order:
 
 ``` text
-1. Project Structure
+1. Project Structure and Configuration
        ↓
-2. MySQL Database
+2. MySQL Connection + Migrations
        ↓
-3. User Authentication
+3. Authentication + Authorization
        ↓
-4. User Profile
+4. User Profile + Preferences
        ↓
-5. Assessment
+5. Assessment (Skin, Hair, Scalp)
        ↓
-6. Product Dataset
+6. Curated Product/Ingredient Dataset
        ↓
-7. Random Forest
+7. Deterministic Safety + Budget Rules
        ↓
-8. Cosine Similarity
+8. Product Matching (Cosine Similarity)
        ↓
-9. Recommendation Service
+9. Recommendation Service + Explanations
        ↓
-10. Water Context
+10. Water-Quality Context with Provenance
        ↓
-11. CNN
+11. Routine Builder + Roadmap + Progress
        ↓
-12. Routine Builder
+12. Deals + Notifications (manual/verified MVP data)
        ↓
-13. Roadmap
+13. Ingredient Intelligence + Compatibility
        ↓
-14. Progress
+14. CNN Image Analysis (only after dataset/model validation)
        ↓
-15. Deal System
+15. Random Forest (only after target, labels, and evaluation are defined)
        ↓
-16. Email Notifications
+16. Chatbot calling existing platform services
        ↓
-17. Chatbot
-       ↓
-18. Ingredient Intelligence
-       ↓
-19. Product Compatibility
-       ↓
-20. Agent Architecture
+17. Tool-based Agent (future / gated)
 ```
 
 ------------------------------------------------------------------------
 
-# 51. Architecture Decision Summary
+# 50. Architecture Decision Summary
 
   -----------------------------------------------------------------------
   Decision                Choice                  Reason
@@ -2062,7 +1878,7 @@ The architecture should be implemented in this order:
 
 ------------------------------------------------------------------------
 
-# 52. Final Architecture Vision
+# 51. Final Architecture Vision
 
 The architecture is designed around one central idea:
 
@@ -2114,3 +1930,120 @@ The core architectural loop is:
 > **Assess → Analyze → Recommend → Plan → Track → Learn → Reassess**
 
 That loop is the foundation of the Personal Care Intelligence Platform.
+
+
+------------------------------------------------------------------------
+
+# 52. Implementation Alignment and Release Guardrails
+
+This section aligns the architecture with PRD v2.1 and takes precedence over
+older conceptual diagrams or examples in this document when they imply that
+a future capability is already available or that an unvalidated model must
+be used.
+
+## 52.1 MVP Scope and Feature Gates
+
+The first usable release focuses on account registration/login, user profile,
+skin/hair/scalp questionnaire, curated product data, budget-aware and
+explainable recommendations, and state-level water-quality context when a
+source-backed record exists. Routines, roadmaps, progress, manual deal records,
+and email alerts are built in the planned order according to available time
+and tested data. The chatbot is an optional later interface over existing
+services; it must not become a second implementation of recommendation rules.
+
+CNN image analysis is disabled unless the team has a suitable, permitted,
+representative dataset, defined supported classes, a reproducible training
+process, held-out evaluation, confidence handling, and a safe user-facing
+message. Do not claim that a model can assess a skin, hair, or scalp condition
+that was not represented and evaluated. Random Forest is also gated on a
+clearly defined prediction target, trustworthy labels, data leakage checks,
+baseline comparison, and documented metrics. Rules and constraints remain
+the safety and hard-constraint layer regardless of model output.
+
+## 52.2 Authentication, Ownership, and Sessions
+
+Use a unique normalized email address, securely hashed passwords, server-side
+session protection, CSRF protection for cookie-authenticated state-changing
+requests, request validation, and rate limits on authentication-sensitive
+endpoints. Password reset and email verification may be staged, but the
+architecture must leave room for them. Each user-owned query and mutation
+must scope by the authenticated user; never trust a user ID supplied only by
+the client. Account deletion must define what happens to dependent records and
+image artifacts.
+
+## 52.3 Data Integrity and Recommendation Constraints
+
+Product price must include currency and a verification timestamp. A missing
+or stale price cannot be treated as confirmed budget compatibility. Missing
+ingredient data cannot be treated as proof of ingredient compatibility.
+Recommendations must enforce hard constraints (budget, domain, exclusions,
+availability where known, and safety rules) before ranking. A zero budget means
+free/low-cost guidance and reviewed care options; it does not justify inventing
+DIY remedies. If no supported product fits, explain that no verified match was
+found rather than silently relaxing constraints.
+
+Environmental records must distinguish measured, reported, and estimated
+values and retain geographic scope, source, units, observation/effective date,
+and last update. State-level data is contextual and must not be presented as a
+precise measurement for a user's household. If source data is missing or stale,
+show the limitation and continue without pretending the value is known.
+
+## 52.4 Image Data Flow and Privacy
+
+Validate image size and content type, decode safely, normalize the image in a
+controlled pipeline, and return only supported labels with confidence and
+limitations. Prefer temporary processing for the MVP unless persistent storage
+is necessary and the user has been informed. If stored, keep image files outside
+public static directories, associate them with explicit ownership, restrict
+access, define retention, and support deletion of both the file and related
+metadata as required. Avoid writing images, secrets, or unnecessary personal
+data to application logs. Image analysis is informational and is not a medical
+diagnosis. Severe, persistent, painful, rapidly worsening, or concerning issues
+should trigger appropriate professional-care guidance.
+
+## 52.5 Service Boundaries
+
+Routes/controllers handle HTTP concerns only. Services own business workflows;
+repositories/ORM models own persistence; ML modules own preprocessing, model
+loading, inference, and evaluation artifacts; curated knowledge entries own
+reviewed care guidance. The recommendation service orchestrates profile,
+assessment, product, environment, safety, budget, and ranking components. The
+chat service may call approved services through explicit tools, validate their
+inputs, and summarize their actual outputs. It must not fabricate products,
+prices, water-quality values, sources, or model results.
+
+## 52.6 Database and Migration Requirements
+
+Use the dedicated application database account (`care_app`) for local runtime
+connections, not the MySQL administrator account. Keep credentials in a local
+`.env` file excluded from version control; commit placeholders only in
+`.env.example`. Schema changes must be expressed through migrations and tested
+from a clean database. Define primary and foreign keys, unique constraints,
+nullability, delete behavior, and indexes intentionally. Seed data must be
+clearly marked as demonstration data and safely resettable in development.
+
+## 52.7 Testing and Completion Criteria
+
+A feature is not complete merely because its route returns HTTP 200. Test
+service behavior, validation, error states, authorization/ownership boundaries,
+data constraints, and relevant integration flows. Specifically test that one
+user cannot read or change another user's profiles, assessments, image metadata,
+recommendations, routines, roadmaps, progress, watchlists, or notifications.
+Test budget-zero behavior, missing/stale product prices, incomplete ingredient
+data, low model confidence, unavailable environmental data, image rejection,
+and account/image deletion. Model-dependent features need separate evaluation
+results. Update `TASK.md` and `MEMORY.md` only after verifying the actual code
+and test evidence; a pushed feature branch is not considered merged until the
+merge is confirmed.
+
+## 52.8 Documentation Authority
+
+- `PRD.md`: product requirements, scope, user behavior, and acceptance criteria.
+- `ARCHITECTURE.md`: components, boundaries, data flow, security, and technical decisions.
+- `TASK.md`: implementation checklist and verified progress.
+- `MEMORY.md`: project state, decisions, changes, risks, and next actions.
+
+When a decision changes, update the relevant documents together. This target
+architecture does not replace review of the exact SQL schema before creating
+tables. The next database milestone is to produce and review executable DDL or
+SQLAlchemy models plus migrations, then verify constraints and ownership tests.
