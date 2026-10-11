@@ -1,0 +1,56 @@
+# ==========================================
+# Personal Care Intelligence Platform
+# Python Dependencies
+# ==========================================
+
+# --- Web Framework ---
+Flask
+Flask-Login
+Flask-WTF
+Flask-Mail
+Flask-Cors
+
+# --- Configuration and Environment ---
+python-dotenv
+
+# --- Database ---
+Flask-SQLAlchemy
+Flask-Migrate
+PyMySQL
+
+# --- Data Processing ---
+numpy
+pandas
+
+# --- Machine Learning ---
+scikit-learn
+joblib
+
+# --- Deep Learning / CNN ---
+tensorflow
+
+# --- Image Processing ---
+Pillow
+
+# --- Recommendation and Similarity ---
+scipy
+
+# --- Validation and Serialization ---
+marshmallow
+email-validator
+
+# --- Background Jobs and Scheduling ---
+APScheduler
+
+# --- HTTP Requests / External APIs ---
+requests
+
+# --- Security ---
+Werkzeug
+
+# --- Testing ---
+pytest
+pytest-cov
+
+# --- Code Quality ---
+ruff

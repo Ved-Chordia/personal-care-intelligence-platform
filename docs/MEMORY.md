@@ -284,7 +284,7 @@ Record meaningful changes to the project.
 | 2026-09-24 | Added initial documentation set | `docs/` | Establish project source of truth | AI/team now have project specifications |
 | 2026-09-24 | Added `TASK.md` | `docs/TASK.md` | Break project into verifiable tasks | Development can be tracked |
 | 2026-09-24 | Added `MEMORY.md` | `docs/MEMORY.md` | Preserve decisions and project context | AI can maintain continuity |
-
+| 2026-10-11 | Added initial Flask endpoint tests | `tests/test_app.py` | Verify basic application routes and HTTP responses | All 3 tests passed |
 ---
 
 # 8. Important Discoveries
@@ -803,8 +803,41 @@ Validation:
 Next step:
 - Validate Flask foundation.
 - Begin database/data foundation.
-```
 
+---
+
+## 2026-10-11 — Flask Foundation and Initial Automated Tests
+
+Developer:
+Project team
+
+Goal:
+Validate the basic Flask application and introduce initial automated tests.
+
+Changes made:
+- Added automated tests for the homepage endpoint.
+- Added automated tests for the health endpoint.
+- Added an automated test for an unknown route.
+- Documented the initial test coverage.
+
+Files changed:
+- `tests/test_app.py`
+- `docs/MEMORY.md`
+
+Validation:
+- Ran `python -m pytest tests/test_app.py -v`.
+- All 3 tests passed.
+
+Current limitations:
+- These tests cover basic Flask endpoints.
+- Unit tests for core business services have not yet been completed.
+- Database integration, authentication, and AI recommendation services remain future implementation work.
+
+Next step:
+- Continue building the application foundation.
+- Update `TASK.md` as tasks are implemented and verified.
+- Add unit tests when core services are implemented.
+```
 ---
 
 # 23. Release / Milestone History

@@ -65,9 +65,9 @@ Initial plan: **180 tasks, 0 completed, 0%**.
 - [x] **F0.5** Create `.gitignore` — 🟢
 - [x] **F0.6** Create `.env.example` — 🟢
 - [x] **F0.7** Initialize Git repository and connect initial commit — 🟢
-- [ ] **F0.8** Add base Flask configuration and health check — ⬜
-- [ ] **F0.9** Configure development environment and local run — ⬜
-- [ ] **F0.10** Create complete setup instructions in README — ⬜
+- [x] **F0.8** Add base Flask configuration and health check — 🟢
+- [x] **F0.9** Configure development environment and local run — 🟢
+- [x] **F0.10** Create complete setup instructions in README — 🟢
 
 **Exit condition:** Application starts locally and the structure matches the architecture.
 

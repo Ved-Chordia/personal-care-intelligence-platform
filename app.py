@@ -1,12 +1,32 @@
-from flask import Flask
+from flask import Flask, jsonify
 
-app = Flask(__name__)
+from config import Config
 
 
-@app.route("/")
-def home():
-    return "Personal Care Intelligence Platform"
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object(Config)
+
+    @app.route("/")
+    def home():
+        return jsonify({
+            "message": "Personal Care Intelligence Platform",
+            "status": "running"
+        })
+
+    @app.route("/health")
+    def health():
+        return jsonify({
+            "status": "healthy"
+        }), 200
+
+    return app
+
+
+app = create_app()
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        debug=app.config["DEBUG"]
+    )
