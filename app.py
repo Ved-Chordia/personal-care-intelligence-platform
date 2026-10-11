@@ -1,11 +1,17 @@
 from flask import Flask, jsonify
 
 from config import Config
+from extensions import db, migrate
 
+import models  # Registers database models for Flask-Migrate
 
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+
+    # Initialize database and migration extensions
+    db.init_app(app)
+    migrate.init_app(app, db)
 
     @app.route("/")
     def home():
