@@ -2,7 +2,7 @@
 
 # Personal Care Intelligence Platform — Project Memory & Change Log
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Purpose:** Persistent project memory for the AI development process and the human team.
 
 ---
@@ -105,13 +105,13 @@ Record decisions, changes, discoveries, bugs, important implementation details a
 ## Project Status
 
 ```text
-Overall Project Progress: Not recalculated
+Overall Project Progress: 33/180 checked tasks (18.3%); this is checklist progress, not MVP readiness
 
 Current Phase:
 Foundation and backend MVP groundwork
 
 Current Development State:
-Confirmed by the project owner in the local development environment: Flask application factory, MySQL/SQLAlchemy models and migrations, authentication service/routes, and recommendation-service foundation are implemented. The owner reports 36 passing tests after authentication work. Authentication changes were local/uncommitted at the latest checkpoint and are not confirmed on GitHub main.
+Confirmed implementation state: Flask application factory, MySQL/SQLAlchemy models and migrations, authentication service/routes, and recommendation-service foundation are implemented. The owner reported all 36 tests passing before commit. Authentication and recommendation improvements were committed as `856af1e` and merged into `main` through PR #8 (merge commit `97b1834`).
 
 Current Focus:
 Prepare a minimal HTML/CSS/JavaScript frontend using the existing Flask structure and connect it to a verified assessment-to-recommendation API flow.
@@ -289,7 +289,7 @@ Record meaningful changes to the project.
 | 2026-10-11 | Added initial Flask endpoint tests | `tests/test_app.py` | Verify basic application routes and HTTP responses | All 3 tests passed |
 | 2026-10-11 | Added MySQL/SQLAlchemy models and migrations for user/profile, assessment/concern, product, attribute, ingredient and product-ingredient data | `models/`, migrations and tests | Establish persistent data foundation | Latest known migration revision `183e9dd09763`; test DB migration setup verified |
 | 2026-10-13 | Added product recommendation foundation | `services/recommendation_service.py`, tests | Match verified concern attributes and enforce active/availability and budget/currency constraints | PR #6 merged as `5808590`; recommendation tests reported passing |
-| 2026-10-20 | Added local authentication/security foundation | `services/auth_service.py`, `routes/auth_routes.py`, `app.py`, `config.py`, tests | Registration/login/logout/current-user endpoints, password hashing, sessions and CSRF protection | Owner reports 36 tests passing; local changes were uncommitted and are not confirmed on GitHub main |
+| 2026-10-20 | Added authentication/security foundation | `services/auth_service.py`, `routes/auth_routes.py`, `app.py`, `config.py`, tests | Registration/login/logout/current-user endpoints, password hashing, sessions and CSRF protection | All 36 tests reported passing locally; committed as `856af1e` and merged via PR #8, merge commit `97b1834` |
 ---
 
 # 8. Important Discoveries
@@ -313,7 +313,7 @@ Status:
 - Test database personal_care_test_db is separate from the development database; test setup applies migrations.
 - Assessment creation and a public recommendation HTTP endpoint have not been confirmed. Verify routes before frontend integration.
 - Latest local app state enables Flask-WTF CSRF protection; frontend POST requests must handle CSRF rather than disabling protection.
-- Owner reports 36 passing tests after local authentication work. Re-run tests after integration; do not assume local uncommitted changes are on GitHub main.
+- Owner reported 36 passing tests after authentication work; re-run tests after further integration changes.
 ```
 
 ---
@@ -804,7 +804,7 @@ Changes reported in the local working tree:
 
 Validation:
 - Owner reports the full test suite passes (36 tests) after authentication changes.
-- These changes were uncommitted locally at the latest checkpoint and are not confirmed on GitHub main.
+- Committed as `856af1e` and merged into `main` through PR #8 (merge commit `97b1834`).
 - Local working tree had other modified/untracked files; do not run destructive cleanup commands.
 
 Known gaps before frontend integration:
