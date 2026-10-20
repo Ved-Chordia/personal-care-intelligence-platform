@@ -22,7 +22,7 @@ This file is the team's central development tracker. The project is divided into
 Overall Progress = Completed Tasks / Total Tasks × 100
 ```
 
-Initial plan: **180 tasks**. Overall progress is not recalculated until the complete tracker is recounted.
+Initial plan: **180 tasks**. Current checked-task count: **33/180 (18.3%)**. This is checklist progress, not a measure of MVP readiness.
 
 - Completed tasks count toward progress.
 - In-progress and blocked tasks do not count as completed.
@@ -50,7 +50,7 @@ Initial plan: **180 tasks**. Overall progress is not recalculated until the comp
 | Phase 14 — Security, Testing & Reliability | 12 | 0 | 0% |
 | Phase 15 — Deployment & Documentation | 10 | 0 | 0% |
 | Phase 16 — Final Integration & Release | 8 | 0 | 0% |
-| **TOTAL** | **180** | **0** | **0%** |
+| **TOTAL** | **180** | **33** | **18.3%** |
 
 ---
 
@@ -485,7 +485,7 @@ The project reaches 100% only when all required tracker tasks are complete, core
 ```text
 PROJECT STATUS
 
-Overall: Not recalculated (phase counts reflect checked tasks only)
+Overall: 33 / 180 checked tasks (18.3%; checklist progress only)
 
 Foundation:              100%
 Database:                67%
@@ -506,7 +506,7 @@ Deployment:              0%
 Final Integration:       0%
 ```
 
-The checked task statuses above reflect currently verified implementation work. Overall completion is intentionally not recalculated until the full tracker is recounted. Some authentication changes remain local/uncommitted at the latest checkpoint and are not part of GitHub main.
+The checked task statuses reflect the implementation work recorded in this tracker. Overall percentage is calculated from checked tasks (33/180) and does not imply the review MVP is complete. Authentication and recommendation improvements were merged into `main` via PR #8 (merge commit `97b1834`).
 
 ## Next Recommended Work
 
