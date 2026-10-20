@@ -29,23 +29,25 @@ def app():
         db.engine.dispose()
 
 
+
 @pytest.fixture
 def db_session(app):
     with app.app_context():
+        db.session.remove()
+
         connection = db.engine.connect()
         transaction = connection.begin()
 
-        db.session.remove()
-        db.session.configure(bind=connection)
+        db.session.configure(
+            bind=connection,
+            join_transaction_mode="create_savepoint",
+        )
 
         try:
             yield db.session
         finally:
             db.session.remove()
-
-            if transaction.is_active:
-                transaction.rollback()
-
+            transaction.rollback()
             connection.close()
 
 

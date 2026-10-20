@@ -164,15 +164,12 @@ def find_matching_products(assessment: Assessment) -> list[Product]:
     return list(db.session.scalars(matching_statement).all())
 
 
+
 def get_recommendations(user_id: int, domain: str) -> list[Product]:
     """
     Generate budget-aware product recommendations for a user's
     latest assessment in the requested domain.
     """
-    from models.user import User
-
-    assessment = get_latest_assessment(user_id, domain)
-
     user = db.session.get(User, user_id)
 
     if user is None or not user.is_active:
@@ -181,6 +178,7 @@ def get_recommendations(user_id: int, domain: str) -> list[Product]:
     if user.profile is None:
         raise ValueError("User profile is required for recommendations.")
 
+    assessment = get_latest_assessment(user_id, domain)
     profile = user.profile
 
     matching_products = find_matching_products(assessment)
@@ -192,10 +190,8 @@ def get_recommendations(user_id: int, domain: str) -> list[Product]:
         and product.availability_status != "unavailable"
     ]
 
-    recommendations = filter_products_by_budget(
+    return filter_products_by_budget(
         eligible_products,
         Decimal(profile.budget_amount),
         profile.budget_currency,
     )
-
-    return recommendations

@@ -1,5 +1,5 @@
 from flask import Flask, jsonify
-
+from flask_wtf.csrf import CSRFProtect
 from config import Config
 from extensions import db, migrate
 
@@ -8,6 +8,12 @@ import models  # Registers database models for Flask-Migrate
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
+    
+    from routes.auth_routes import auth_bp
+    app.register_blueprint(auth_bp)
+
+    csrf = CSRFProtect()
+    csrf.init_app(app)
 
     # Initialize database and migration extensions
     db.init_app(app)
