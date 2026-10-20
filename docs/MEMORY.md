@@ -2,7 +2,7 @@
 
 # Personal Care Intelligence Platform — Project Memory & Change Log
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Purpose:** Persistent project memory for the AI development process and the human team.
 
 ---
@@ -105,22 +105,22 @@ Record decisions, changes, discoveries, bugs, important implementation details a
 ## Project Status
 
 ```text
-Overall Project Progress: 0%
+Overall Project Progress: Not recalculated
 
 Current Phase:
-Phase 0 — Project Foundation
+Foundation and backend MVP groundwork
 
 Current Development State:
-Initial repository setup completed; application implementation has not yet been fully validated.
+Confirmed by the project owner in the local development environment: Flask application factory, MySQL/SQLAlchemy models and migrations, authentication service/routes, and recommendation-service foundation are implemented. The owner reports 36 passing tests after authentication work. Authentication changes were local/uncommitted at the latest checkpoint and are not confirmed on GitHub main.
 
 Current Focus:
-Validate Flask foundation and begin database/data foundation.
+Prepare a minimal HTML/CSS/JavaScript frontend using the existing Flask structure and connect it to a verified assessment-to-recommendation API flow.
 
 Last Major Milestone:
-GitHub repository created and initial project structure pushed.
+Product recommendation foundation merged into main at commit 5808590 (2026-10-13). Subsequent local work added authentication routes/service and CSRF protection; see the latest session entry.
 
 Next Major Milestone:
-Complete the validated Flask foundation and begin MySQL/database implementation.
+Inspect actual routes and frontend structure, identify missing assessment/recommendation HTTP endpoints, then deliver a minimal working review demo by 2026-10-22.
 ```
 
 ## Current Architecture
@@ -269,7 +269,9 @@ Status:
 ### Current Entries
 
 ```text
-No additional implementation decisions recorded yet.
+- Review deadline: 2026-10-22.
+- Review MVP: responsive HTML/CSS/JavaScript interface and working assessment-to-recommendation demo. Image/CNN analysis is deferred to the next review.
+- Use feature branches and review before merging. Do not overwrite or clean uncommitted work.
 ```
 
 ---
@@ -285,6 +287,9 @@ Record meaningful changes to the project.
 | 2026-09-24 | Added `TASK.md` | `docs/TASK.md` | Break project into verifiable tasks | Development can be tracked |
 | 2026-09-24 | Added `MEMORY.md` | `docs/MEMORY.md` | Preserve decisions and project context | AI can maintain continuity |
 | 2026-10-11 | Added initial Flask endpoint tests | `tests/test_app.py` | Verify basic application routes and HTTP responses | All 3 tests passed |
+| 2026-10-11 | Added MySQL/SQLAlchemy models and migrations for user/profile, assessment/concern, product, attribute, ingredient and product-ingredient data | `models/`, migrations and tests | Establish persistent data foundation | Latest known migration revision `183e9dd09763`; test DB migration setup verified |
+| 2026-10-13 | Added product recommendation foundation | `services/recommendation_service.py`, tests | Match verified concern attributes and enforce active/availability and budget/currency constraints | PR #6 merged as `5808590`; recommendation tests reported passing |
+| 2026-10-20 | Added local authentication/security foundation | `services/auth_service.py`, `routes/auth_routes.py`, `app.py`, `config.py`, tests | Registration/login/logout/current-user endpoints, password hashing, sessions and CSRF protection | Owner reports 36 tests passing; local changes were uncommitted and are not confirmed on GitHub main |
 ---
 
 # 8. Important Discoveries
@@ -305,7 +310,10 @@ Status:
 ### Current Discoveries
 
 ```text
-No implementation discoveries recorded yet.
+- Test database personal_care_test_db is separate from the development database; test setup applies migrations.
+- Assessment creation and a public recommendation HTTP endpoint have not been confirmed. Verify routes before frontend integration.
+- Latest local app state enables Flask-WTF CSRF protection; frontend POST requests must handle CSRF rather than disabling protection.
+- Owner reports 36 passing tests after local authentication work. Re-run tests after integration; do not assume local uncommitted changes are on GitHub main.
 ```
 
 ---
@@ -533,7 +541,9 @@ Status:
 ### Current Architecture Changes
 
 ```text
-No architecture changes recorded after the initial architecture definition.
+- Flask application factory initializes SQLAlchemy and Flask-Migrate.
+- Latest local state registers authentication endpoints under /api/auth and initializes CSRF protection.
+- Use the existing Flask templates/static conventions for the review frontend; do not introduce a separate frontend framework.
 ```
 
 ---
@@ -558,7 +568,9 @@ Status:
 ### Current Database Changes
 
 ```text
-No database migrations recorded yet.
+- User/profile, assessment/assessment-concern, product/product-attribute, ingredient and product-ingredient mapping tables have migrations.
+- Latest known migration revision: 183e9dd09763.
+- Test database migrations and expected tables were verified.
 ```
 
 ---
@@ -775,6 +787,36 @@ Next step:
 ### Current Log
 
 ```text
+## 2026-10-20 — Authentication Foundation and Review MVP Planning
+
+Developer:
+Project owner with AI assistance
+
+Goal:
+Extend the backend foundation with authentication and prepare for a minimal frontend/recommendation demo.
+
+Changes reported in the local working tree:
+- Added authentication service with email normalization, validation, password hashing, duplicate-account handling and credential verification.
+- Added POST /api/auth/register, POST /api/auth/login, POST /api/auth/logout and GET /api/auth/me.
+- Registered the authentication blueprint and initialized Flask-WTF CSRF protection.
+- Updated configuration for project-relative .env loading, session-cookie/CSRF settings and test database configuration.
+- Added authentication service/route tests and adjusted shared test fixtures/recommendation tests.
+
+Validation:
+- Owner reports the full test suite passes (36 tests) after authentication changes.
+- These changes were uncommitted locally at the latest checkpoint and are not confirmed on GitHub main.
+- Local working tree had other modified/untracked files; do not run destructive cleanup commands.
+
+Known gaps before frontend integration:
+- Verify whether assessment creation and recommendation HTTP endpoints exist.
+- Frontend POST requests must integrate with CSRF protection.
+- Image/CNN is outside the October 22 MVP.
+
+Next step:
+- Inspect existing routes/templates/static files and agree on the minimal API contract before implementing the frontend.
+
+---
+
 ## 2026-09-24 — Project Setup
 
 Developer:
