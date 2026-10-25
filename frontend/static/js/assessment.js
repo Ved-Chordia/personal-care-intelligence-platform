@@ -307,17 +307,111 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
+
             questionnaireContent.innerHTML = `
-                <div class="assessment-success">
-                    <span class="success-icon">✓</span>
-                    <p class="eyebrow">ASSESSMENT SAVED</p>
-                    <h2>Thank you for sharing.</h2>
-                    <p>Your answers have been submitted successfully. Your personal-care journey can now move to recommendations.</p>
-                    <a class="primary-button" href="/dashboard">
-                        Return to dashboard <span>→</span>
-                    </a>
-                </div>
+    <div class="assessment-success">
+        <span class="success-icon">✓</span>
+        <p class="eyebrow">ASSESSMENT SAVED</p>
+        <h2>Your assessment is complete.</h2>
+        <p>We're finding products that match your concerns and budget.</p>
+        <div id="recommendations-results" aria-live="polite">
+            <p>Loading your recommendations...</p>
+        </div>
+        <a class="secondary-button" href="/dashboard">
+            Return to dashboard <span>→</span>
+        </a>
+    </div>
+`;
+
+            const recommendationsContainer = document.getElementById(
+                "recommendations-results"
+            );
+
+            try {
+                const recommendationResponse = await fetch(
+                    `/api/recommendations/${encodeURIComponent(selectedDomain)}`,
+                    {
+                        method: "GET",
+                        credentials: "same-origin"
+                    }
+                );
+
+                const recommendationData = await recommendationResponse.json()
+                    .catch(() => ({}));
+
+                if (!recommendationResponse.ok) {
+                    throw new Error(
+                        recommendationData.error ||
+                        recommendationData.message ||
+                        "Recommendations are not available yet."
+                    );
+                }
+
+                const recommendations = recommendationData.recommendations || [];
+
+                if (recommendations.length === 0) {
+                    recommendationsContainer.innerHTML = `
+            <p>No matching products are available yet.</p>
+            <p>As our product catalogue grows, more personalised recommendations will appear here.</p>
+        `;
+                } else {
+                    const productsHTML = recommendations.map(product => {
+                        const price = product.price_amount !== null
+                            ? `${product.price_currency || ""} ${product.price_amount}`
+                            : "Price unavailable";
+
+
+                        const escapeHTML = value => String(value ?? "").replace(
+                            /[&<>"']/g,
+                            character => ({
+                                "&": "&amp;",
+                                "<": "&lt;",
+                                ">": "&gt;",
+                                '"': "&quot;",
+                                "'": "&#39;"
+                            })[character]
+                        );
+
+                        const productLink = product.product_url &&
+                            /^https?:\/\//i.test(product.product_url)
+                            ? `
+        <a
+            class="secondary-button"
+            href="${escapeHTML(product.product_url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            View product ↗
+        </a>
+    `
+                            : "";
+
+
+                        return `
+                <article class="recommendation-card">
+                    <p class="eyebrow">${escapeHTML(product.brand || "Recommended product")}</p>
+                    <h3>${escapeHTML(product.name)}</h3>
+                    <p>${escapeHTML(product.description || "")}</p>
+                    <p><strong>${escapeHTML(price)}</strong></p>
+                    ${productLink}
+                </article>
             `;
+                    }).join("");
+
+                    recommendationsContainer.innerHTML = `
+            <h3>Your recommendations (${recommendations.length})</h3>
+            <div class="recommendation-list">
+                ${productsHTML}
+            </div>
+        `;
+                }
+            } catch (recommendationError) {
+                recommendationsContainer.innerHTML = `
+        <p>Assessment saved successfully, but we couldn't load recommendations right now.</p>
+        <p>You can return to your dashboard and try again later.</p>
+    `;
+                console.error("Recommendation loading failed:", recommendationError);
+            }
 
             questionnaireSection.scrollIntoView({
                 behavior: "smooth",

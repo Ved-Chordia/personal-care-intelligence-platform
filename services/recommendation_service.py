@@ -121,6 +121,7 @@ def filter_products_by_budget(
         eligible_products.append(product)
 
     return eligible_products
+
 def find_matching_products(assessment: Assessment) -> list[Product]:
     """
     Find products with verified attributes matching an assessment's concerns.
@@ -167,8 +168,7 @@ def find_matching_products(assessment: Assessment) -> list[Product]:
 
 def get_recommendations(user_id: int, domain: str) -> list[Product]:
     """
-    Generate budget-aware product recommendations for a user's
-    latest assessment in the requested domain.
+    Generate recommendations using the latest assessment's budget.
     """
     user = db.session.get(User, user_id)
 
@@ -180,7 +180,27 @@ def get_recommendations(user_id: int, domain: str) -> list[Product]:
     if user.profile is None:
         raise ValueError("User profile is required for recommendations.")
 
-    profile = user.profile
+    answers = getattr(assessment, "answers_json", None) or {}
+    budget_key = f"{domain}_budget"
+    assessment_budget = answers.get(budget_key)
+
+    # Fall back to the profile budget if this assessment has no budget.
+    if assessment_budget is None:
+        budget_amount = Decimal(str(user.profile.budget_amount))
+        budget_currency = user.profile.budget_currency
+    else:
+        try:
+            budget_amount = Decimal(str(assessment_budget))
+        except Exception as exc:
+            raise ValueError(
+                "Assessment budget must be a valid number."
+            ) from exc
+
+        if not budget_amount.is_finite() or budget_amount < 0:
+            raise ValueError("Assessment budget must be non-negative.")
+
+        budget_currency = "INR"
+
     matching_products = find_matching_products(assessment)
 
     eligible_products = [
@@ -192,6 +212,6 @@ def get_recommendations(user_id: int, domain: str) -> list[Product]:
 
     return filter_products_by_budget(
         eligible_products,
-        Decimal(profile.budget_amount),
-        profile.budget_currency,
+        budget_amount,
+        budget_currency,
     )

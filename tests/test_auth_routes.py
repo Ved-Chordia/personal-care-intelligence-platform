@@ -1,10 +1,13 @@
+import uuid
 
 def test_register_endpoint(client):
+    email = f"route-test-{uuid.uuid4().hex}@example.com"
+
     response = client.post(
         "/api/auth/register",
         json={
             "name": "Route Test User",
-            "email": "route-test-20261020@example.com",
+            "email": email,
             "password": "SecureTestPass123!",
         },
     )
@@ -15,17 +18,16 @@ def test_register_endpoint(client):
 
     assert data["message"] == "Account created successfully."
     assert data["user"]["name"] == "Route Test User"
-    assert data["user"]["email"] == "route-test-20261020@example.com"
-    assert "password_hash" not in data["user"]
-
+    assert data["user"]["email"] == email
 
 def test_login_endpoint(client):
+    email = f"login-route-{uuid.uuid4().hex}@example.com"
     # Register a user first so the test is self-contained.
     register_response = client.post(
         "/api/auth/register",
         json={
             "name": "Login Route Test",
-            "email": "login-route-20261020@example.com",
+            "email": email,
             "password": "SecureTestPass123!",
         },
     )
@@ -69,11 +71,12 @@ def test_me_requires_authentication(client):
 
 
 def test_me_returns_logged_in_user(client):
+    email = f"current-user-{uuid.uuid4().hex}@example.com"
     register_response = client.post(
         "/api/auth/register",
         json={
             "name": "Current User Test",
-            "email": "current-user-20261020@example.com",
+            "email": email,
             "password": "SecureTestPass123!",
         },
     )

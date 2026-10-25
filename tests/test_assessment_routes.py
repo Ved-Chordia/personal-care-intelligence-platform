@@ -14,11 +14,12 @@ def test_create_assessment_requires_authentication(client):
 
 
 def test_create_assessment_rejects_invalid_domain(client):
+    email = f"invalid-domain-test-{uuid.uuid4().hex}@example.com"
     register_response = client.post(
         "/api/auth/register",
         json={
             "name": "Assessment Test User",
-            "email": "invalid-domain-test-20261021-2308@example.com",
+            "email": email,
             "password": "SecureTestPass123!",
         },
     )
@@ -27,7 +28,7 @@ def test_create_assessment_rejects_invalid_domain(client):
     login_response = client.post(
         "/api/auth/login",
         json={
-            "email": "invalid-domain-test-20261021-2308@example.com",
+            "email": email,
             "password": "SecureTestPass123!",
         },
     )
