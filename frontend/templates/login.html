@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in or create your Verdant personal care account.">
+    <title>Welcome to Verdant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-layout">
+
+        <!-- Left: Brand introduction -->
+        <section class="auth-story">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-icon">✳</span>
+                <span>verdant<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="story-content">
+                <span class="story-kicker">A MORE PERSONAL KIND OF CARE</span>
+
+                <h1>Good care begins<br>with <em>understanding.</em></h1>
+
+                <p>
+                    Discover a personal-care routine shaped around your
+                    needs, your preferences, and your everyday life.
+                </p>
+
+                <div class="story-note">
+                    <span class="story-note-icon">✿</span>
+                    <div>
+                        <strong>Your journey, your pace.</strong>
+                        <p>Small, thoughtful steps towards feeling good in your skin.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-footer">
+                <span>PERSONAL CARE INTELLIGENCE</span>
+                <span>Made for you, naturally.</span>
+            </div>
+
+            <div class="story-decoration decoration-one"></div>
+            <div class="story-decoration decoration-two"></div>
+        </section>
+
+        <!-- Right: Authentication forms -->
+        <section class="auth-panel">
+            <div class="auth-panel-top">
+                <a href="{{ url_for('home') }}" class="mobile-brand">
+                    ✳ verdant<span>.</span>
+                </a>
+
+                <p>Already exploring? <a href="{{ url_for('home') }}">Back home</a></p>
+            </div>
+
+            <div class="auth-card">
+
+                <div class="auth-tabs" role="tablist" aria-label="Account access">
+                    <button type="button" class="auth-tab active" id="login-tab" role="tab" aria-selected="true"
+                        aria-controls="login-form">
+                        Sign in
+                    </button>
+
+                    <button type="button" class="auth-tab" id="signup-tab" role="tab" aria-selected="false"
+                        aria-controls="signup-form">
+                        Create account
+                    </button>
+                </div>
+
+                <!-- Login -->
+                <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="login-tab">
+                    <div class="form-heading">
+                        <span class="form-kicker">WELCOME BACK</span>
+                        <h2>Good to see you<span>.</span></h2>
+                        <p>Sign in to continue your personal-care journey.</p>
+                    </div>
+
+                    <label for="login-email">Email address</label>
+                    <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="email"
+                        required>
+                    <label for="login-password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="login-password" name="password" placeholder="Enter your password"
+                            autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" data-password-target="login-password"
+                            aria-label="Show password" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor"
+                                    stroke-width="1.7" />
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7" />
+                            </svg>
+                        </button>
+                    </div>
+
+
+                    <p class="auth-message" id="login-message" role="alert" hidden></p>
+
+                    <button type="submit" class="auth-submit" id="login-submit">
+                        Sign in <span>→</span>
+                    </button>
+
+                    <p class="form-switch">
+                        New to Verdant?
+                        <button type="button" data-switch="signup">Create an account</button>
+                    </p>
+                </form>
+
+                <!-- Signup -->
+                <form id="signup-form" class="auth-form" role="tabpanel" aria-labelledby="signup-tab" hidden>
+                    <div class="form-heading">
+                        <span class="form-kicker">START SOMETHING GOOD</span>
+                        <h2>Your journey starts here<span>.</span></h2>
+                        <p>Create an account to begin building your personal-care routine.</p>
+                    </div>
+
+                    <label for="signup-name">Your name</label>
+                    <input type="text" id="signup-name" name="name" placeholder="What should we call you?"
+                        autocomplete="name" maxlength="100" required>
+
+                    <label for="signup-email">Email address</label>
+                    <input type="email" id="signup-email" name="email" placeholder="you@example.com"
+                        autocomplete="email" required>
+
+
+                    <label for="signup-password">Create a password</label>
+                    <div class="password-field">
+                        <input type="password" id="signup-password" name="password"
+                            placeholder="Choose a secure password" autocomplete="new-password" minlength="8"    required>
+                        <button type="button" class="password-toggle" data-password-target="signup-password"
+                            aria-label="Show password" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7S18.4 19 12 19 2 12 2 12Z" stroke="currentColor"
+                                    stroke-width="1.7" />
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7" />
+                            </svg>
+                        </button>
+                    </div>
+
+
+                    <p class="auth-hint">
+                        Use a password that meets your account's security requirements.
+                    </p>
+
+                    <p class="auth-message" id="signup-message" role="alert" hidden></p>
+
+                    <button type="submit" class="auth-submit" id="signup-submit">
+                        Create my account <span>→</span>
+                    </button>
+
+                    <p class="form-switch">
+                        Already have an account?
+                        <button type="button" data-switch="login">Sign in</button>
+                    </p>
+                </form>
+
+                <p class="auth-privacy">
+                    Your personal-care journey is yours. We handle your account
+                    information according to our privacy practices.
+                </p>
+            </div>
+
+            <footer class="auth-footer">
+                <span>© Verdant · Personal Care Intelligence</span>
+                <span>Care, with intention.</span>
+            </footer>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+
+</html>

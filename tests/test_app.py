@@ -17,11 +17,8 @@ def test_homepage_returns_success(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json["message"] == (
-        "Personal Care Intelligence Platform"
-    )
-    assert response.json["status"] == "running"
-
+    assert response.content_type.startswith("text/html")
+    assert b"Personal Care Intelligence" in response.data
 
 def test_health_endpoint_returns_success(client):
     response = client.get("/health")

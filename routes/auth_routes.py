@@ -25,6 +25,7 @@ def register():
 
     try:
         user = register_user(name, email, password)
+        db.session.commit()
 
         return jsonify({
             "message": "Account created successfully.",

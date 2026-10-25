@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your personalised skin, hair, and scalp assessment.">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Assessment | Verdant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/assessment.css') }}">
+</head>
+<body class="assessment-page">
+
+    <div class="assessment-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-icon">✳</span>
+                <span>verdant<span class="brand-dot">.</span></span>
+            </a>
+
+            <p class="sidebar-label">YOUR SPACE</p>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard_page') }}" class="nav-link">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="{{ url_for('assessment_page') }}"
+                   class="nav-link active">
+                    <span>◈</span> Assessment
+                </a>
+
+                <a href="{{ url_for('dashboard_page') }}#routine" class="nav-link">
+                    <span>☼</span> My routine
+                </a>
+
+                <a href="{{ url_for('dashboard_page') }}#progress" class="nav-link">
+                    <span>↗</span> My progress
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span class="note-icon">✿</span>
+                    <p>Understanding your needs is the first step towards better care.</p>
+                </div>
+
+                <a href="{{ url_for('dashboard_page') }}" class="nav-link">
+                    <span>←</span> Back to dashboard
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="assessment-main">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">PERSONALISED CARE</p>
+                    <h1>Let's understand you<span>.</span></h1>
+                </div>
+
+                <div class="profile-avatar">U</div>
+            </header>
+
+            <!-- Introduction -->
+            <section class="assessment-intro">
+                <div class="intro-copy">
+                    <span class="section-kicker">YOUR PERSONAL CARE JOURNEY</span>
+                    <h2>A little about you.<br>A better routine for you.</h2>
+                    <p>
+                        Everyone's needs are different. Tell us about your skin,
+                        hair, or scalp so we can begin shaping recommendations
+                        around your concerns and preferences.
+                    </p>
+
+                    <div class="intro-points">
+                        <span>✳ Personalised suggestions</span>
+                        <span>✳ Your preferences matter</span>
+                        <span>✳ Small steps, at your pace</span>
+                    </div>
+                </div>
+
+                <div class="intro-art" aria-hidden="true">
+                    <div class="art-circle"></div>
+                    <div class="art-leaf leaf-one"></div>
+                    <div class="art-leaf leaf-two"></div>
+                    <div class="art-leaf leaf-three"></div>
+                    <div class="art-stem"></div>
+                    <span class="art-sparkle">✧</span>
+                </div>
+            </section>
+
+            <!-- Assessment domains -->
+            <section class="domain-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STEP 01 · CHOOSE YOUR FOCUS</p>
+                        <h2>What would you like help with?</h2>
+                    </div>
+                    <p class="section-hint">Choose one to get started.</p>
+                </div>
+
+                <div class="domain-grid">
+
+                    <button class="domain-card" type="button" data-domain="skin">
+                        <span class="domain-icon skin-icon">✿</span>
+                        <span class="domain-title">Skin care</span>
+                        <span class="domain-description">
+                            Explore concerns such as dryness, oiliness,
+                            uneven texture, or acne-prone skin.
+                        </span>
+                        <span class="domain-action">Explore skin care <span>→</span></span>
+                    </button>
+
+                    <button class="domain-card" type="button" data-domain="hair">
+                        <span class="domain-icon hair-icon">❋</span>
+                        <span class="domain-title">Hair care</span>
+                        <span class="domain-description">
+                            Tell us about your hair type, condition,
+                            and the goals you want to work towards.
+                        </span>
+                        <span class="domain-action">Explore hair care <span>→</span></span>
+                    </button>
+
+                    <button class="domain-card" type="button" data-domain="scalp">
+                        <span class="domain-icon scalp-icon">❧</span>
+                        <span class="domain-title">Scalp care</span>
+                        <span class="domain-description">
+                            Focus on scalp concerns such as dryness,
+                            oiliness, flakes, or sensitivity.
+                        </span>
+                        <span class="domain-action">Explore scalp care <span>→</span></span>
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- Dynamic questionnaire -->
+            <section id="questionnaire-section" hidden>
+                <div id="questionnaire-content"></div>
+            </section>
+            
+            <!-- Selection feedback -->
+            <section class="selection-panel" id="selection-panel" hidden>
+                <div>
+                    <p class="eyebrow">YOUR SELECTED FOCUS</p>
+                    <h2 id="selection-title">Skin care</h2>
+                    <p id="selection-description">
+                        You can now continue to the relevant assessment.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="continue-button" type="button">
+                    Continue <span>→</span>
+                </button>
+            </section>
+
+            <footer class="assessment-footer">
+                <span>verdant. · Personal Care Intelligence</span>
+                <span>Guidance for personal care, not a medical diagnosis.</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/assessment.js') }}"></script>
+</body>
+</html>

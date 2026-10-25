@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover personalised skin, hair, and scalp care with Verdant.">
+    <title>Verdant — Personal Care, Thoughtfully Yours</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- Navigation -->
+    <header class="home-header">
+        <nav class="home-nav" aria-label="Main navigation">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-icon">✳</span>
+                <span>verdant<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#our-approach">Our approach</a>
+                <a href="#care-areas">Explore care</a>
+                <a href="#how-it-works">How it works</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="{{ url_for('login_page') }}" class="nav-signin">Sign in</a>
+                <a href="{{ url_for('login_page') }}" class="nav-cta">
+                    Get started <span>→</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="home-hero">
+            <div class="hero-copy">
+                <div class="hero-kicker">
+                    <span class="kicker-line"></span>
+                    PERSONAL CARE, WITH INTENTION
+                </div>
+
+                <h1>
+                    Care that grows<br>
+                    <em>with you.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Your skin, hair, and scalp are unique. Discover a more
+                    thoughtful approach to personal care, shaped around your
+                    needs, preferences, and everyday life.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{{ url_for('login_page') }}" class="button-primary">
+                        Begin your journey <span>→</span>
+                    </a>
+                    <a href="#how-it-works" class="button-text">
+                        Discover how it works <span>↘</span>
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span class="note-check">✓</span>
+                    <span>Personalised guidance. Your pace. Your priorities.</span>
+                </div>
+            </div>
+
+            <!-- Decorative botanical artwork made with CSS -->
+            <div class="hero-visual" aria-hidden="true">
+                <div class="visual-background"></div>
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+
+                <div class="visual-card visual-card-main">
+                    <span class="visual-card-label">A MOMENT FOR YOU</span>
+
+                    <div class="botanical-art">
+                        <div class="botanical-stem"></div>
+                        <div class="botanical-leaf leaf-a"></div>
+                        <div class="botanical-leaf leaf-b"></div>
+                        <div class="botanical-leaf leaf-c"></div>
+                        <div class="botanical-leaf leaf-d"></div>
+                        <div class="botanical-leaf leaf-e"></div>
+                        <div class="botanical-leaf leaf-f"></div>
+                    </div>
+
+                    <div class="visual-card-footer">
+                        <div>
+                            <strong>Grow into your routine.</strong>
+                            <span>One thoughtful step at a time.</span>
+                        </div>
+                        <span class="visual-sparkle">✳</span>
+                    </div>
+                </div>
+
+                <div class="floating-note note-top">
+                    <span class="floating-icon">✿</span>
+                    <span>Made around you</span>
+                </div>
+
+                <div class="floating-note note-bottom">
+                    <span class="floating-dot"></span>
+                    <span>Care, simplified.</span>
+                </div>
+
+                <span class="hero-star star-one">✳</span>
+                <span class="hero-star star-two">✧</span>
+            </div>
+        </section>
+
+        <!-- Trust strip -->
+        <section class="principles-strip" id="our-approach">
+            <div class="principle">
+                <span class="principle-icon">✿</span>
+                <div>
+                    <strong>Personal to you</strong>
+                    <span>Your concerns come first.</span>
+                </div>
+            </div>
+
+            <div class="principle-divider"></div>
+
+            <div class="principle">
+                <span class="principle-icon">❋</span>
+                <div>
+                    <strong>Thoughtfully guided</strong>
+                    <span>Choices made more simply.</span>
+                </div>
+            </div>
+
+            <div class="principle-divider"></div>
+
+            <div class="principle">
+                <span class="principle-icon">↗</span>
+                <div>
+                    <strong>Progress at your pace</strong>
+                    <span>Small steps still matter.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Care areas -->
+        <section class="care-section" id="care-areas">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">START WHERE YOU ARE</span>
+                    <h2>Your care, your <em>focus.</em></h2>
+                </div>
+
+                <p>
+                    Begin with what matters to you. We'll help you explore
+                    a more personal approach to everyday care.
+                </p>
+            </div>
+
+            <div class="care-grid">
+
+                <article class="care-card skin-card">
+                    <div class="care-card-top">
+                        <span class="care-symbol">✿</span>
+                        <span class="care-number">01 / SKIN</span>
+                    </div>
+
+                    <div class="care-illustration skin-illustration" aria-hidden="true">
+                        <div class="skin-sun"></div>
+                        <div class="skin-arc"></div>
+                        <div class="skin-plant">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <h3>Skin care</h3>
+                    <p>
+                        Understand your skin's needs, from dryness and
+                        excess oil to texture and uneven tone.
+                    </p>
+
+                    <a href="{{ url_for('login_page') }}?domain=skin" class="care-link">
+                        Explore skin care <span>→</span>
+                    </a>
+                </article>
+
+                <article class="care-card hair-card">
+                    <div class="care-card-top">
+                        <span class="care-symbol">❋</span>
+                        <span class="care-number">02 / HAIR</span>
+                    </div>
+
+                    <div class="care-illustration hair-illustration" aria-hidden="true">
+                        <div class="hair-sun"></div>
+                        <div class="hair-strand strand-one"></div>
+                        <div class="hair-strand strand-two"></div>
+                        <div class="hair-strand strand-three"></div>
+                        <div class="hair-leaf"></div>
+                    </div>
+
+                    <h3>Hair care</h3>
+                    <p>
+                        Explore your hair type, everyday needs, and goals
+                        for healthier-looking hair.
+                    </p>
+
+                    <a href="{{ url_for('login_page') }}?domain=hair" class="care-link">
+                        Explore hair care <span>→</span>
+                    </a>
+                </article>
+
+                <article class="care-card scalp-card">
+                    <div class="care-card-top">
+                        <span class="care-symbol">❧</span>
+                        <span class="care-number">03 / SCALP</span>
+                    </div>
+
+                    <div class="care-illustration scalp-illustration" aria-hidden="true">
+                        <div class="scalp-circle"></div>
+                        <div class="scalp-leaf scalp-leaf-one"></div>
+                        <div class="scalp-leaf scalp-leaf-two"></div>
+                        <div class="scalp-drop"></div>
+                    </div>
+
+                    <h3>Scalp care</h3>
+                    <p>
+                        Pay attention to your scalp's comfort, from
+                        dryness and flakes to sensitivity.
+                    </p>
+
+                    <a href="{{ url_for('login_page') }}?domain=scalp" class="care-link">
+                        Explore scalp care <span>→</span>
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="journey-section" id="how-it-works">
+            <div class="journey-intro">
+                <span class="section-kicker">A GENTLER WAY TO BEGIN</span>
+                <h2>Less guesswork.<br><em>More understanding.</em></h2>
+                <p>
+                    Personal care doesn't need to be complicated.
+                    Start with your needs and build from there.
+                </p>
+
+                <a href="{{ url_for('login_page') }}" class="button-primary">
+                    Get started <span>→</span>
+                </a>
+            </div>
+
+            <div class="journey-steps">
+                <article class="journey-step">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h3>Tell us about you</h3>
+                        <p>
+                            Share your care concerns, preferences, and
+                            what you would like to work towards.
+                        </p>
+                    </div>
+                    <span class="step-mark">✳</span>
+                </article>
+
+                <article class="journey-step">
+                    <span class="step-number">02</span>
+                    <div>
+                        <h3>Explore your options</h3>
+                        <p>
+                            Discover suggestions shaped around the details
+                            you share and the budget you choose.
+                        </p>
+                    </div>
+                    <span class="step-mark">✿</span>
+                </article>
+
+                <article class="journey-step">
+                    <span class="step-number">03</span>
+                    <div>
+                        <h3>Build at your pace</h3>
+                        <p>
+                            Keep your routine approachable and revisit
+                            your personal-care journey as your needs change.
+                        </p>
+                    </div>
+                    <span class="step-mark">❋</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Closing call to action -->
+        <section class="closing-section">
+            <div class="closing-decoration closing-decoration-one"></div>
+            <div class="closing-decoration closing-decoration-two"></div>
+
+            <span class="section-kicker">YOUR JOURNEY STARTS WITH YOU</span>
+            <h2>Make space for <em>better care.</em></h2>
+            <p>
+                A little more understanding can make everyday care feel
+                a little more like your own.
+            </p>
+
+            <a href="{{ url_for('login_page') }}" class="button-light">
+                Find your starting point <span>→</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+        <a href="{{ url_for('home') }}" class="brand footer-brand">
+            <span class="brand-icon">✳</span>
+            <span>verdant<span class="brand-dot">.</span></span>
+        </a>
+
+        <p>Thoughtful personal care, shaped around you.</p>
+
+        <div class="footer-links">
+            <a href="#our-approach">Our approach</a>
+            <a href="#care-areas">Explore care</a>
+            <a href="{{ url_for('login_page') }}">Sign in</a>
+        </div>
+
+        <span class="footer-copyright">© Verdant · Personal Care Intelligence</span>
+    </footer>
+
+</body>
+</html>
