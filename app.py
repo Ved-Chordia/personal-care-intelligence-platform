@@ -10,8 +10,11 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
     
     from routes.auth_routes import auth_bp
-    app.register_blueprint(auth_bp)
+    from routes.assessment_routes import assessment_bp
 
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(assessment_bp)
+    
     csrf = CSRFProtect()
     csrf.init_app(app)
 
