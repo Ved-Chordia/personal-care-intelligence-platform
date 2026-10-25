@@ -52,6 +52,6 @@ def db_session(app):
 
 
 @pytest.fixture
-def client(app):
+def client(app, db_session):
     with app.test_client() as test_client:
         yield test_client

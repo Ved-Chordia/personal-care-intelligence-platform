@@ -175,12 +175,12 @@ def get_recommendations(user_id: int, domain: str) -> list[Product]:
     if user is None or not user.is_active:
         raise ValueError("An active user is required.")
 
+    assessment = get_latest_assessment(user_id, domain)
+
     if user.profile is None:
         raise ValueError("User profile is required for recommendations.")
 
-    assessment = get_latest_assessment(user_id, domain)
     profile = user.profile
-
     matching_products = find_matching_products(assessment)
 
     eligible_products = [
