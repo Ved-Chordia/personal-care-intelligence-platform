@@ -1,0 +1,2 @@
+name,brand,domain,category,description,price_amount,price_currency,product_url,marketplace,source_name,source_url,availability_status,is_active,concerns
+Example product,Example brand,skin,cleanser,Description copied from source,,,"https://example.com/product",Official store,Example source,https://example.com/product,unknown,true,acne|oiliness
